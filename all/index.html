@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Bloom | ร้านดอกไม้สด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- หน้าเลือกบทบาท -->
+<section id="gate" class="gate">
+  <div class="gate-card">
+    <div class="logo big">🌸 Tiny Bloom</div>
+    <p>ร้านดอกไม้สด ช่อเล็ก ๆ ที่บานด้วยใจ</p>
+    <h2>คุณเข้ามาในฐานะใคร</h2>
+    <div class="row">
+      <button class="btn" onclick="enterCustomer()">ลูกค้า</button>
+      <button class="btn ghost" onclick="showAdminLogin()">แอดมิน</button>
+    </div>
+    <form id="adminForm" class="hidden" onsubmit="adminLogin(event)">
+      <input id="adminUser" placeholder="ชื่อแอดมิน" autocomplete="username">
+      <input id="adminPass" type="password" placeholder="รหัสผ่าน" autocomplete="current-password">
+      <button class="btn">เข้าสู่ระบบแอดมิน</button>
+      <p id="adminErr" class="err"></p>
+    </form>
+  </div>
+</section>
+
+<!-- แอป -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="logo">🌸 Tiny Bloom</div>
+    <nav id="nav"></nav>
+  </header>
+  <main id="view"></main>
+</div>
+
+<!-- Modal เลือกสินค้า -->
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modalBox"></div></div>
+<div id="toasts" class="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
